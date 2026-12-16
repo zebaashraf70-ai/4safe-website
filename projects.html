@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Projects | 4Safe Associates</title>
+
+    <meta name="description"
+        content="Explore the project portfolio of 4Safe Associates across commercial, industrial, healthcare and institutional sectors.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* CLICKABLE PROJECT CARDS */
+
+        .project-item {
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .project-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+        }
+
+        /* HIDE DETAILS ON PROJECT CARDS */
+
+        .project-item p {
+            display: none;
+        }
+
+        .project-item::after {
+            content: "VIEW PROJECT DETAILS →";
+            display: block;
+            margin-top: 18px;
+            color: #b08a45;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* POPUP WINDOW */
+
+        .project-modal {
+            width: min(650px, 92%);
+            max-width: 650px;
+            max-height: 85vh;
+            overflow-y: auto;
+            margin: auto;
+            padding: 30px;
+            border: none;
+            border-radius: 12px;
+            color: #17283d;
+            background: #ffffff;
+            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+        }
+
+        .project-modal::backdrop {
+            background: rgba(10, 22, 38, 0.75);
+            backdrop-filter: blur(3px);
+        }
+
+        .project-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .project-modal-close {
+            border: none;
+            background: none;
+            color: #17283d;
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        #project-modal-content {
+            display: block;
+            width: 100%;
+        }
+
+        #project-modal-content h3 {
+            display: block;
+            margin: 0 0 20px;
+            color: #17283d;
+            font-size: 25px;
+            line-height: 1.4;
+        }
+
+        /* SHOW DETAILS INSIDE POPUP */
+
+        #project-modal-content p {
+            display: block !important;
+            margin: 12px 0;
+            color: #4b5969;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        #project-modal-content .service-number {
+            display: none;
+        }
+
+        #modal-close-button {
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .project-modal {
+                padding: 22px;
+            }
+
+            #project-modal-content h3 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a href="index.html" class="logo" aria-label="4Safe Associates Home">
+            <span>4SAFE</span> ASSOCIATES
+            <small>ENGINEERS & CONTRACTORS</small>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navigation">
+            ☰
+        </button>
+
+        <nav class="navigation" id="navigation" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="projects.html" aria-current="page">Projects</a>
+            <a href="expertise.html">Expertise</a>
+            <a href="contact.html" class="nav-contact">Contact Us</a>
+        </nav>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- PAGE BANNER -->
+
+        <section class="page-banner">
+
+            <div class="page-banner-content">
+
+                <p class="eyebrow">OUR EXPERIENCE</p>
+
+                <h1>Our Projects</h1>
+
+                <p>
+                    A portfolio of engineering and contracting
+                    projects across different sectors.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT INTRODUCTION -->
+
+        <section class="section">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">PROJECT PORTFOLIO</p>
+
+                <h2>Our Work & Experience</h2>
+
+                <p>
+                    Our project portfolio includes commercial,
+                    industrial, healthcare, educational and
+                    institutional establishments.
+                </p>
+
+                <p>Select a project to view its details.</p>
+
+            </div>
+
+
+            <!-- PROJECT LIST -->
+
+            <div class="project-list">
+
+                <article class="project-item">
+                    <span class="service-number">01</span>
+                    <h3>Bafaque Ice Storage</h3>
+                    <p>Tanur, Kerala</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">02</span>
+                    <h3>VPM Ice Factory</h3>
+                    <p>Tanur, Kerala</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">03</span>
+                    <h3>Canon Polymers</h3>
+                    <p>Vellarakad, Kerala</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">04</span>
+                    <h3>MS Enterprises (Tasty Food Products)</h3>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">05</span>
+                    <h3>Sithara Industrial</h3>
+                    <p>Tirur, Kerala</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">06</span>
+                    <h3>Akhil Steel and Brass</h3>
+                    <p>Maravattom, Kerala · 160 kVA HT · 125 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">07</span>
+                    <h3>Brass Ware Kottakkal Amapp para</h3>
+                    <p>100 kVA LT · 62.5 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">08</span>
+                    <h3>Golpear Pvt. Ltd.</h3>
+                    <p>Vengad, Valanchery · 160 kVA HT · 125 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">09</span>
+                    <h3>Olive International Convention Centre</h3>
+                    <p>100 kVA LT · 250 kVA DG · 3 × 125 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">10</span>
+                    <h3>N.V. Mall</h3>
+                    <p>Tanur, Kerala</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">11</span>
+                    <h3>Darussalam Mall</h3>
+                    <p>Sanction date: 29 March 2017</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">12</span>
+                    <h3>C.K. Tower</h3>
+                    <p>Sanction date: 25 February 2017</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">13</span>
+                    <h3>Parayil Residence</h3>
+                    <p>Sanction date: 16 December 2017</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">14</span>
+                    <h3>KVR Villa</h3>
+                    <p>Sanction date: 12 August 2016</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">15</span>
+                    <h3>Boon Inn</h3>
+                    <p>Sanction date: 9 January 2018</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">16</span>
+                    <h3>Darussalam Green House</h3>
+                    <p>Sanction date: 5 May 2016</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">17</span>
+                    <h3>Amana Tower</h3>
+                    <p>Sanction date: 23 September 2017</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">18</span>
+                    <h3>Hayath Tower</h3>
+                    <p>Sanction date: 23 May 2018</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">19</span>
+                    <h3>ABC Motors</h3>
+                    <p>Sanction date: 6 June 2016</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">20</span>
+                    <h3>Crown Convention Centre</h3>
+                    <p>100 kVA LT · 250 kVA, 140 kVA and 20 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">21</span>
+                    <h3>Heart Malabar & Kalliyath Hospital</h3>
+                    <p>Sanction date: 25 October 2017</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">22</span>
+                    <h3>Darussalam White House</h3>
+                    <p>Sanction date: 6 March 2014</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">23</span>
+                    <h3>Raha Tower</h3>
+                    <p>Tirur Police Line · 100 kVA LT · 25 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">24</span>
+                    <h3>Popular Hyundai</h3>
+                    <p>Sanction date: 16 October 2018</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">25</span>
+                    <h3>KHMHSS Alathiyur</h3>
+                    <p>Sanction date: 26 June 2015</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">26</span>
+                    <h3>ILA Foods</h3>
+                    <p>Pullur, Tirur · 160 kVA USS · 58.5 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">27</span>
+                    <h3>Basith Silks</h3>
+                    <p>Fully air-conditioned facility</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">28</span>
+                    <h3>KVR Tower</h3>
+                    <p>Bajaj Bike Showroom · Sanction date: 24 August 2011</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">29</span>
+                    <h3>KVR Auto Cars</h3>
+                    <p>Maruti Suzuki Showroom · Sanction dates: 8 September 2011 and 22 May 2015</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">30</span>
+                    <h3>Madeena Tower</h3>
+                    <p>B+G+3 Building · Sanction date: 4 December 2014</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">31</span>
+                    <h3>Dr. Ortho Care</h3>
+                    <p>Tirur Police Line · 25 kVA DG · Sanction date: 15 September 2021</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">32</span>
+                    <h3>Malabar English Higher Secondary School</h3>
+                    <p>Puthuparambu, Kottakkal · Sanction date: 24 February 2020</p>
+                    <p>DG sets: 10 kVA, 35 kVA and 20 kVA</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">33</span>
+                    <h3>PSM Arcade</h3>
+                    <p>Pan Bazar, Tirur · 160 kVA DG · Sanction date: 17 November 2020</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">34</span>
+                    <h3>PKH Hospital</h3>
+                    <p>B.P. Angadi, Tirur · 62.5 kVA DG · Sanction date: 25 February 2022</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">35</span>
+                    <h3>Thunchan Residency</h3>
+                    <p>Thunchanparamba, Tirur</p>
+                    <p>200 kVA USS · 125 kVA DG · 100 kW Solar · 11 kV 630A 2-way RMU</p>
+                    <p>Load management, panel automation, cable tray installation, HVAC consultancy and CCTV surveillance.</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">36</span>
+                    <h3>Al Raiqa Dates & Nuts LLP</h3>
+                    <p>Kanjippura, Valanchery · 160 kVA HT · 160 kVA DG</p>
+                    <p>Sanction date: 24 November 2021</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">37</span>
+                    <h3>National Radio Electronics</h3>
+                    <p>Kondotty · 100 kVA · 45 kVA DG</p>
+                    <p>Sanction date: 2 March 2022</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">38</span>
+                    <h3>Parakkal Convention Centre</h3>
+                    <p>100 kVA LT · 45 kVA and 125 kVA DG</p>
+                    <p>Sanction date: 27 January 2022</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">39</span>
+                    <h3>Yara Mall</h3>
+                    <p>Sanction date: 22 January 2022</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">40</span>
+                    <h3>Hajar Industries</h3>
+                    <p>Chembikkal, Kuttippuram · 400 kVA · 380 kVA DG</p>
+                    <p>Sanction date: 6 July 2020</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">41</span>
+                    <h3>Okeys Avenue</h3>
+                    <p>160 kVA USS HT · 125 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">42</span>
+                    <h3>Parayil Ventures (NESTO Hypermarket)</h3>
+                    <p>Kottakkal · 1250 kVA USS HT · LT control panel boards</p>
+                    <p>Load management, panel automation, generator synchronising, cable tray installation and CCTV surveillance.</p>
+                    <p>Sanction date: 12 December 2023</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">43</span>
+                    <h3>National Radio Electronics</h3>
+                    <p>Thalassery · 160 kVA USS HT · 62.5 kVA DG</p>
+                    <p>Sanction date: 3 January 2024</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">44</span>
+                    <h3>Bami Foods LLP & Yara Hyper Market</h3>
+                    <p>Kondotty · 160 kVA HT · 125 kVA and 30 kVA DG</p>
+                    <p>Sanction date: 17 December 2021</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">45</span>
+                    <h3>Azad Gold & Diamond</h3>
+                    <p>Sanction date: 20 January 2020</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">46</span>
+                    <h3>Royal Convention Centre</h3>
+                    <p>Pattambi · 100 kVA LT · 380 kVA and 82.5 kVA DG</p>
+                    <p>Load management, panel automation, generator synchronising, plumbing, sanitation, cable tray installation, HVAC consultancy and CCTV surveillance.</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">47</span>
+                    <h3>PKM Arcade</h3>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">48</span>
+                    <h3>Heart Malabar Super Speciality Hospital</h3>
+                    <p>Palathara, Kottakkal</p>
+                    <p>750 kVA transformer · 650 kVA and 500 kVA DG</p>
+                    <p>Additional 630 kVA transformer and MSB panel board installation.</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">49</span>
+                    <h3>Flora Fantasia</h3>
+                    <p>Vengad, Valanchery</p>
+                    <p>630 kVA transformer · 380 kVA and 125 kVA DG</p>
+                    <p>HT/LT panel installation and panel automation using RS 485 and RS 232 Modbus communication.</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">50</span>
+                    <h3>Shaji Villa</h3>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">51</span>
+                    <h3>MRC Enterprises</h3>
+                    <p>Vengad, Valanchery · 160 kVA LT · 62.5 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">52</span>
+                    <h3>Gazal Plaza Auditorium</h3>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">53</span>
+                    <h3>Safa Convention Centre</h3>
+                    <p>Koppam, Palakkad · 100 kVA USS LT · 250 kVA and 62.5 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">54</span>
+                    <h3>Saga Engineering</h3>
+                    <p>Kumbidi, Palakkad · 100 kVA LT · 125 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">55</span>
+                    <h3>Basith Wedding Mall</h3>
+                    <p>Poongotukulam, Tirur</p>
+                    <p>250 kVA HT · 250 kVA and 125 kVA DG · 100 kW Solar · 11 kV 630A 3-way RMU</p>
+                    <p>Load management, panel automation, cable tray installation, HVAC consultancy and CCTV surveillance.</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">56</span>
+                    <h3>Thajul Ulama Tower</h3>
+                    <p>Edarikkode, Kottakkal · 125 kVA and 35 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">57</span>
+                    <h3>Sarada Arcade</h3>
+                    <p>Edappal · 2 × 180 kVA DG sets</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">58</span>
+                    <h3>Yara Hyper</h3>
+                    <p>Erode, Tamil Nadu · 125 kVA DG</p>
+                    <p>Load management, panel automation, cable tray installation and CCTV surveillance.</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">59</span>
+                    <h3>New Light Tower</h3>
+                    <p>Chembra Road, Tirur</p>
+                    <p>2 × 200 kVA USS · 125 kVA DG · 100 kW Solar · 11 kV 630A 3-way RMU</p>
+                    <p>Load management, panel automation and HVAC consultancy.</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">60</span>
+                    <h3>VPM Arcade</h3>
+                    <p>Poongotukulam, Tirur · 200 kVA USS · 30 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">61</span>
+                    <h3>Kaliyadan Tower</h3>
+                    <p>Kumaranpadi, Tirur · 160 kVA USS · 82.5 kVA DG</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">62</span>
+                    <h3>Pastel Bridal Heritage (AAK Tower)</h3>
+                    <p>Thazhepalam, Tirur</p>
+                    <p>315 kVA USS · 320 kVA DG · 20 kW Solar</p>
+                    <p>Load management, panel automation, cable tray installation, HVAC consultancy and CCTV surveillance.</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">63</span>
+                    <h3>Delhi Public School, Kochi</h3>
+                    <p>Aluva, Ernakulam</p>
+                    <p>750 kVA USS · 500 kVA and 250 kVA DG · 11 kV 630A 2-way RMU</p>
+                </article>
+
+                <article class="project-item">
+                    <span class="service-number">64</span>
+                    <h3>A H M Glass House</h3>
+                    <p>Kanjippura, Valanchery · 750 kVA USS</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT CALL TO ACTION -->
+
+        <section class="contact section">
+
+            <p class="eyebrow">HAVE A PROJECT?</p>
+
+            <h2>Let's Work Together.</h2>
+
+            <p>
+                Contact 4Safe Associates for your engineering
+                and contracting requirements.
+            </p>
+
+            <a href="contact.html" class="primary-button">
+                CONTACT OUR TEAM
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- PROJECT DETAILS POPUP -->
+
+    <dialog id="project-modal" class="project-modal">
+
+        <div class="project-modal-header">
+
+            <p class="eyebrow">PROJECT INFORMATION</p>
+
+            <button type="button"
+                id="close-project-modal"
+                class="project-modal-close"
+                aria-label="Close popup">
+                &times;
+            </button>
+
+        </div>
+
+        <div id="project-modal-content"></div>
+
+        <button type="button"
+            id="modal-close-button"
+            class="primary-button">
+            CLOSE
+        </button>
+
+    </dialog>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>4SAFE ASSOCIATES</p>
+
+        <small>ENGINEERS & CONTRACTORS</small>
+
+        <p class="copyright">
+            © 2026 4Safe Associates. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const projectModal = document.getElementById("project-modal");
+        const modalContent = document.getElementById("project-modal-content");
+
+        // Select all project cards
+        const projectCards = document.querySelectorAll(".project-item");
+
+        // Open popup when a project is clicked
+        projectCards.forEach(function (project) {
+
+            project.addEventListener("click", function () {
+
+                // Copy the selected project's contents
+                modalContent.innerHTML = project.innerHTML;
+
+                // Remove the project number
+                const number = modalContent.querySelector(".service-number");
+
+                if (number) {
+                    number.remove();
+                }
+
+                // Open the popup
+                projectModal.showModal();
+
+            });
+
+        });
+
+
+        // Close using the X button
+        document.getElementById("close-project-modal")
+            .addEventListener("click", function () {
+
+                projectModal.close();
+
+            });
+
+
+        // Close using the CLOSE button
+        document.getElementById("modal-close-button")
+            .addEventListener("click", function () {
+
+                projectModal.close();
+
+            });
+
+
+        // Close by clicking outside the popup
+        projectModal.addEventListener("click", function (event) {
+
+            if (event.target === projectModal) {
+                projectModal.close();
+            }
+
+        });
+
+
+        // Clear old information when popup closes
+        projectModal.addEventListener("close", function () {
+
+            modalContent.innerHTML = "";
+
+        });
+
+    </script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
