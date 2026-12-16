@@ -36,10 +36,21 @@
             content: "VIEW PROJECT DETAILS →";
             display: block;
             margin-top: 18px;
-            color: #b08a45;
+            color: #102D50;
             font-size: 12px;
             font-weight: bold;
             letter-spacing: 1px;
+        }
+
+        /* PROJECT IMAGE */
+
+        .project-image {
+            display: block;
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-top: 15px;
         }
 
         /* POPUP WINDOW */
@@ -101,6 +112,13 @@
             line-height: 1.8;
         }
 
+        #project-modal-content .project-image {
+            height: auto;
+            max-height: 450px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
         #project-modal-content .service-number {
             display: none;
         }
@@ -117,6 +135,10 @@
 
             #project-modal-content h3 {
                 font-size: 21px;
+            }
+
+            .project-image {
+                height: 180px;
             }
         }
     </style>
@@ -603,6 +625,41 @@
                     <span class="service-number">64</span>
                     <h3>A H M Glass House</h3>
                     <p>Kanjippura, Valanchery · 750 kVA USS</p>
+                </article>
+
+
+                <!-- PROJECT 65: AKSHARA APARTMENTS -->
+
+                <article class="project-item">
+
+                    <span class="service-number">65</span>
+
+                    <h3>AKSHARA APARTMENTS – TIRUR</h3>
+
+                    <img
+                        src="images/akshara-apartments.webp"
+                        alt="Akshara Apartments, Tirur"
+                        class="project-image"
+                    >
+
+                    <p><strong>Project Scope of Work</strong></p>
+
+                    <p><strong>1. Transformer Installation:</strong> 400 KVA USS Transformer.</p>
+
+                    <p><strong>2. DG Set Installation:</strong> 125 KVA Diesel Generator Set.</p>
+
+                    <p><strong>3. RMU Installation:</strong> 11 KV, 630A, 2-Way RMU.</p>
+
+                    <p><strong>4. Load Management & Automation:</strong> Complete load management system and panel automation using RS-485 communication protocol.</p>
+
+                    <p><strong>5. Cable Tray Works:</strong> GI perforated cable tray supply and installation.</p>
+
+                    <p><strong>6. HVAC Consultancy:</strong> Consultancy services for HVAC works.</p>
+
+                    <p><strong>7. CCTV Surveillance:</strong> Complete CCTV surveillance, monitoring and security system.</p>
+
+                    <p><strong>8. Standards & Compliance:</strong> Complete electrical and associated works in accordance with applicable IS and GCC standards.</p>
+
                 </article>
 
             </div>
