@@ -1,3 +1,4 @@
+
 /* ==============================
    GENERAL SETTINGS
 ================================ */
@@ -591,10 +592,18 @@ button:focus-visible {
 .leadership-content {
     display: grid;
     grid-template-columns: 320px 1fr;
-    gap: 45px;
+    gap: 35px;
     align-items: start;
     max-width: 1100px;
-    margin: 0 auto;
+    margin: 0 auto 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e1e5eb;
+}
+
+.leadership-content:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 
 .leadership-image {
@@ -646,11 +655,18 @@ button:focus-visible {
     color: #17283d;
 }
 
+
+/* ==============================
+   LEADERSHIP MOBILE RESPONSIVENESS
+================================ */
+
 @media (max-width: 768px) {
 
     .leadership-content {
         grid-template-columns: 1fr;
         gap: 25px;
+        margin-bottom: 30px;
+        padding-bottom: 25px;
     }
 
     .leadership-image {
