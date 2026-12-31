@@ -1,909 +1,1252 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Projects | 4Safe Associates</title>
+<meta name="description"
+content="Explore the project portfolio of 4Safe Associates across commercial, industrial, healthcare and institutional sectors.">
+<link rel="stylesheet" href="style.css">
 
-    <title>Our Projects | 4Safe Associates</title>
+<style>
+.project-item {
+cursor: pointer;
+transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
 
-    <meta name="description"
-        content="Explore the project portfolio of 4Safe Associates across commercial, industrial, healthcare and institutional sectors.">
+.project-item:hover {
+transform: translateY(-4px);
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+}
 
-    <link rel="stylesheet" href="style.css">
+.project-item p {
+display: none;
+}
 
-    <style>
-        /* CLICKABLE PROJECT CARDS */
+.project-item::after {
+content: "VIEW PROJECT DETAILS →";
+display: block;
+margin-top: 18px;
+color: #102D50;
+font-size: 12px;
+font-weight: bold;
+letter-spacing: 1px;
+}
 
-        .project-item {
-            cursor: pointer;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
+.project-image {
+display: block;
+width: 100%;
+height: 220px;
+object-fit: cover;
+border-radius: 6px;
+margin-top: 15px;
+}
 
-        .project-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
-        }
+.project-modal {
+width: min(650px, 92%);
+max-width: 650px;
+max-height: 85vh;
+overflow-y: auto;
+margin: auto;
+padding: 30px;
+border: none;
+border-radius: 12px;
+color: #17283d;
+background: #ffffff;
+box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+}
 
-        /* HIDE DETAILS ON PROJECT CARDS */
+.project-modal::backdrop {
+background: rgba(10, 22, 38, 0.75);
+backdrop-filter: blur(3px);
+}
 
-        .project-item p {
-            display: none;
-        }
+.project-modal-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 24px;
+}
 
-        .project-item::after {
-            content: "VIEW PROJECT DETAILS →";
-            display: block;
-            margin-top: 18px;
-            color: #102D50;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
+.project-modal-close {
+border: none;
+background: none;
+color: #17283d;
+font-size: 32px;
+cursor: pointer;
+}
 
-        /* PROJECT IMAGE */
+#project-modal-content {
+display: block;
+width: 100%;
+}
 
-        .project-image {
-            display: block;
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 6px;
-            margin-top: 15px;
-        }
+#project-modal-content h3 {
+display: block;
+margin: 0 0 20px;
+color: #17283d;
+font-size: 25px;
+line-height: 1.4;
+}
 
-        /* POPUP WINDOW */
+#project-modal-content p {
+display: block !important;
+margin: 12px 0;
+color: #4b5969;
+font-size: 15px;
+line-height: 1.8;
+}
 
-        .project-modal {
-            width: min(650px, 92%);
-            max-width: 650px;
-            max-height: 85vh;
-            overflow-y: auto;
-            margin: auto;
-            padding: 30px;
-            border: none;
-            border-radius: 12px;
-            color: #17283d;
-            background: #ffffff;
-            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
-        }
+#project-modal-content .project-image {
+height: auto;
+max-height: 450px;
+object-fit: contain;
+margin-bottom: 20px;
+}
 
-        .project-modal::backdrop {
-            background: rgba(10, 22, 38, 0.75);
-            backdrop-filter: blur(3px);
-        }
+#project-modal-content .service-number {
+display: none;
+}
 
-        .project-modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 24px;
-        }
+#modal-close-button {
+margin-top: 25px;
+cursor: pointer;
+}
 
-        .project-modal-close {
-            border: none;
-            background: none;
-            color: #17283d;
-            font-size: 32px;
-            cursor: pointer;
-        }
+@media (max-width: 600px) {
+.project-modal {
+padding: 22px;
+}
 
-        #project-modal-content {
-            display: block;
-            width: 100%;
-        }
+#project-modal-content h3 {
+font-size: 21px;
+}
 
-        #project-modal-content h3 {
-            display: block;
-            margin: 0 0 20px;
-            color: #17283d;
-            font-size: 25px;
-            line-height: 1.4;
-        }
-
-        /* SHOW DETAILS INSIDE POPUP */
-
-        #project-modal-content p {
-            display: block !important;
-            margin: 12px 0;
-            color: #4b5969;
-            font-size: 15px;
-            line-height: 1.8;
-        }
-
-        #project-modal-content .project-image {
-            height: auto;
-            max-height: 450px;
-            object-fit: contain;
-            margin-bottom: 20px;
-        }
-
-        #project-modal-content .service-number {
-            display: none;
-        }
-
-        #modal-close-button {
-            margin-top: 25px;
-            cursor: pointer;
-        }
-
-        @media (max-width: 600px) {
-            .project-modal {
-                padding: 22px;
-            }
-
-            #project-modal-content h3 {
-                font-size: 21px;
-            }
-
-            .project-image {
-                height: 180px;
-            }
-        }
-    </style>
+.project-image {
+height: 180px;
+}
+}
+</style>
 </head>
 
 <body>
 
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- HEADER -->
+<header class="header">
 
-    <!-- HEADER -->
-
-    <header class="header">
-
-        <a href="index.html" class="logo" aria-label="4Safe Associates Home">
-            <span>4SAFE</span> ASSOCIATES
-            <small>ENGINEERS & CONTRACTORS</small>
-        </a>
-
-        <button class="menu-toggle" id="menu-toggle"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="navigation">
-            ☰
-        </button>
-
-        <nav class="navigation" id="navigation" aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="services.html">Services</a>
-            <a href="projects.html" aria-current="page">Projects</a>
-            <a href="expertise.html">Expertise</a>
-            <a href="contact.html" class="nav-contact">Contact Us</a>
-        </nav>
-
-    </header>
-
-
-    <main id="main-content">
-
-        <!-- PAGE BANNER -->
-
-        <section class="page-banner">
-
-            <div class="page-banner-content">
-
-                <p class="eyebrow">OUR EXPERIENCE</p>
-
-                <h1>Our Projects</h1>
-
-                <p>
-                    A portfolio of engineering and contracting
-                    projects across different sectors.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- PROJECT INTRODUCTION -->
-
-        <section class="section">
-
-            <div class="section-heading">
-
-                <p class="eyebrow">PROJECT PORTFOLIO</p>
-
-                <h2>Our Work & Experience</h2>
-
-                <p>
-                    Our project portfolio includes commercial,
-                    industrial, healthcare, educational and
-                    institutional establishments.
-                </p>
-
-                <p>Select a project to view its details.</p>
-
-            </div>
-
-
-            <!-- PROJECT LIST -->
-
-            <div class="project-list">
-
-                <article class="project-item">
-                    <span class="service-number">01</span>
-                    <h3>Bafaque Ice Storage</h3>
-                    <p>Tanur, Kerala</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">02</span>
-                    <h3>VPM Ice Factory</h3>
-                    <p>Tanur, Kerala</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">03</span>
-                    <h3>Canon Polymers</h3>
-                    <p>Vellarakad, Kerala</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">04</span>
-                    <h3>MS Enterprises (Tasty Food Products)</h3>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">05</span>
-                    <h3>Sithara Industrial</h3>
-                    <p>Tirur, Kerala</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">06</span>
-                    <h3>Akhil Steel and Brass</h3>
-                    <p>Maravattom, Kerala · 160 kVA HT · 125 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">07</span>
-                    <h3>Brass Ware Kottakkal Amapp para</h3>
-                    <p>100 kVA LT · 62.5 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">08</span>
-                    <h3>Golpear Pvt. Ltd.</h3>
-                    <p>Vengad, Valanchery · 160 kVA HT · 125 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">09</span>
-                    <h3>Olive International Convention Centre</h3>
-                    <p>100 kVA LT · 250 kVA DG · 3 × 125 kVA DG</p>
-                </article>
-
-                <!-- PROJECT 10 -->
-
-                <article class="project-item">
-                    <span class="service-number">10</span>
-                    <h3>N.V. Mall</h3>
-                    <img src="images/nv-mall.PNG" alt="N.V. Mall, Tanur" class="project-image">
-                    <p>Tanur, Kerala</p>
-                    <p><strong>Project Scope of Work</strong></p>
-                    <p><strong>1. Shopping Mall:</strong> Multi-facilitated shopping mall.</p>
-                    <p><strong>2. Electrical Power Infrastructure:</strong> 630 KVA HT/LT system & 250 KVA DG set.</p>
-                    <p><strong>3. Load Management & Panel Automation:</strong> Complete load management system & panel automation using RS-485 & RS-232 MODBUS communication protocols.</p>
-                    <p><strong>4. CCTV Surveillance:</strong> Complete CCTV surveillance & monitoring system.</p>
-                    <p><strong>5. Cable Tray Works:</strong> GI perforated cable tray supply & installation.</p>
-                    <p><strong>6. Electrical Wiring:</strong> Complete GI conduit wiring works.</p>
-                    <p><strong>7. Plumbing & Sanitation:</strong> Complete plumbing & sanitation system.</p>
-                    <p><strong>8. HVAC Consultancy:</strong> Consultancy services for HVAC works.</p>
-                    <p><strong>9. Standards & Compliance:</strong> Complete works in accordance with applicable IS & GCC standards.</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">11</span>
-                    <h3>Darussalam Mall</h3>
-                    <p>Sanction date: 29 March 2017</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">12</span>
-                    <h3>C.K. Tower</h3>
-                    <p>Sanction date: 25 February 2017</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">13</span>
-                    <h3>Parayil Residence</h3>
-                    <p>Sanction date: 16 December 2017</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">14</span>
-                    <h3>KVR Villa</h3>
-                    <p>Sanction date: 12 August 2016</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">15</span>
-                    <h3>Boon Inn</h3>
-                    <p>Sanction date: 9 January 2018</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">16</span>
-                    <h3>Darussalam Green House</h3>
-                    <p>Sanction date: 5 May 2016</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">17</span>
-                    <h3>Amana Tower</h3>
-                    <p>Sanction date: 23 September 2017</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">18</span>
-                    <h3>Hayath Tower</h3>
-                    <p>Sanction date: 23 May 2018</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">19</span>
-                    <h3>ABC Motors</h3>
-                    <p>Sanction date: 6 June 2016</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">20</span>
-                    <h3>Crown Convention Centre</h3>
-                    <p>100 kVA LT · 250 kVA, 140 kVA and 20 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">21</span>
-                    <h3>Heart Malabar & Kalliyath Hospital</h3>
-                    <p>Sanction date: 25 October 2017</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">22</span>
-                    <h3>Darussalam White House</h3>
-                    <p>Sanction date: 6 March 2014</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">23</span>
-                    <h3>Raha Tower</h3>
-                    <p>Tirur Police Line · 100 kVA LT · 25 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">24</span>
-                    <h3>Popular Hyundai</h3>
-                    <p>Sanction date: 16 October 2018</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">25</span>
-                    <h3>KHMHSS Alathiyur</h3>
-                    <p>Sanction date: 26 June 2015</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">26</span>
-                    <h3>ILA Foods</h3>
-                    <p>Pullur, Tirur · 160 kVA USS · 58.5 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">27</span>
-                    <h3>Basith Silks</h3>
-                    <p>Fully air-conditioned facility</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">28</span>
-                    <h3>KVR Tower</h3>
-                    <p>Bajaj Bike Showroom · Sanction date: 24 August 2011</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">29</span>
-                    <h3>KVR Auto Cars</h3>
-                    <p>Maruti Suzuki Showroom · Sanction dates: 8 September 2011 and 22 May 2015</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">30</span>
-                    <h3>Madeena Tower</h3>
-                    <p>B+G+3 Building · Sanction date: 4 December 2014</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">31</span>
-                    <h3>Dr. Ortho Care</h3>
-                    <p>Tirur Police Line · 25 kVA DG · Sanction date: 15 September 2021</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">32</span>
-                    <h3>Malabar English Higher Secondary School</h3>
-                    <p>Puthuparambu, Kottakkal · Sanction date: 24 February 2020</p>
-                    <p>DG sets: 10 kVA, 35 kVA and 20 kVA</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">33</span>
-                    <h3>PSM Arcade</h3>
-                    <p>Pan Bazar, Tirur · 160 kVA DG · Sanction date: 17 November 2020</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">34</span>
-                    <h3>PKH Hospital</h3>
-                    <p>B.P. Angadi, Tirur · 62.5 kVA DG · Sanction date: 25 February 2022</p>
-                </article>
-
-                <!-- PROJECT 35 -->
-
-                <article class="project-item">
-                    <span class="service-number">35</span>
-                    <h3>Thunchan Residency</h3>
-                    <img src="images/thunchan-residency.PNG" alt="Thunchan Residency, Tirur" class="project-image">
-                    <p>Thunchanparamb, Tirur</p>
-                    <p><strong>Project Scope of Work</strong></p>
-                    <p><strong>1. Transformer Installation:</strong> 200 KVA USS Transformer.</p>
-                    <p><strong>2. DG Set Installation:</strong> 125 KVA Diesel Generator Set.</p>
-                    <p><strong>3. Solar Power System:</strong> 100 KW Solar Power System.</p>
-                    <p><strong>4. RMU Installation:</strong> 11 KV, 630A, 2-Way RMU.</p>
-                    <p><strong>5. Load Management & Panel Automation:</strong> Complete load management system & panel automation using RS-485 communication protocol.</p>
-                    <p><strong>6. Cable Tray Works:</strong> GI perforated cable tray supply & installation works.</p>
-                    <p><strong>7. HVAC Consultancy:</strong> Consultancy services for HVAC works.</p>
-                    <p><strong>8. CCTV Surveillance:</strong> Complete CCTV surveillance & monitoring system.</p>
-                    <p><strong>9. Standards & Compliance:</strong> Complete works in accordance with applicable IS & GCC standards.</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">36</span>
-                    <h3>Al Raiqa Dates & Nuts LLP</h3>
-                    <p>Kanjippura, Valanchery · 160 kVA HT · 160 kVA DG</p>
-                    <p>Sanction date: 24 November 2021</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">37</span>
-                    <h3>National Radio Electronics</h3>
-                    <p>Kondotty · 100 kVA · 45 kVA DG</p>
-                    <p>Sanction date: 2 March 2022</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">38</span>
-                    <h3>Parakkal Convention Centre</h3>
-                    <p>100 kVA LT · 45 kVA and 125 kVA DG</p>
-                    <p>Sanction date: 27 January 2022</p>
-                </article>
-
-                <!-- PROJECT 39 -->
-
-                <article class="project-item">
-                    <span class="service-number">39</span>
-                    <h3>Yara Mall</h3>
-                    <img src="images/yara-mall.PNG" alt="Yara Mall, Valanchery" class="project-image">
-                    <p>Valanchery</p>
-                    <p><strong>Project Scope of Work</strong></p>
-                    <p><strong>1. Electrical Power Infrastructure:</strong> 630 KVA HT system.</p>
-                    <p><strong>2. DG Set Installation:</strong> 320 KVA, 200 KVA & 62.5 KVA Diesel Generator Sets.</p>
-                    <p><strong>3. Load Management & Panel Automation:</strong> Complete load management system & panel automation using RS-485 & RS-232 MODBUS communication protocols.</p>
-                    <p><strong>4. Cable Tray Works:</strong> GI perforated cable tray supply & installation.</p>
-                    <p><strong>5. CCTV Surveillance:</strong> Complete CCTV surveillance & monitoring system.</p>
-                    <p><strong>6. Generator Synchronisation:</strong> Synchronising panel for generator operations.</p>
-                    <p><strong>7. Standards & Compliance:</strong> Complete works in accordance with applicable IS & GCC standards.</p>
-                    <p><strong>Sanction Date:</strong> 22.01.2022</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">40</span>
-                    <h3>Hajar Industries</h3>
-                    <p>Chembikkal, Kuttippuram · 400 kVA · 380 kVA DG</p>
-                    <p>Sanction date: 6 July 2020</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">41</span>
-                    <h3>Okeys Avenue</h3>
-                    <p>160 kVA USS HT · 125 kVA DG</p>
-                </article>
-
-                <!-- PROJECT 42 -->
-
-                <article class="project-item">
-                    <span class="service-number">42</span>
-                    <h3>Parayil Ventures (NESTO Hypermarket)</h3>
-                    <img src="images/parayil-ventures.PNG" alt="Parayil Ventures NESTO Hypermarket, Kottakkal" class="project-image">
-                    <p>Kottakkal</p>
-                    <p><strong>Project Scope of Work</strong></p>
-                    <p><strong>1. Transformer & Panel Installation:</strong> 1250 KVA USS with HT & LT control panel boards.</p>
-                    <p><strong>2. Load Management & Panel Automation:</strong> Complete load management system & panel automation using RS-485 communication protocol.</p>
-                    <p><strong>3. Generator Synchronisation:</strong> Synchronising panel for generator operations.</p>
-                    <p><strong>4. Cable Tray Works:</strong> GI perforated cable tray supply & installation works.</p>
-                    <p><strong>5. CCTV Surveillance:</strong> Complete CCTV surveillance & monitoring system.</p>
-                    <p><strong>6. Standards & Compliance:</strong> Complete works in accordance with applicable IS & GCC standards.</p>
-                    <p><strong>Sanction Date:</strong> 12.12.2023</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">43</span>
-                    <h3>National Radio Electronics</h3>
-                    <p>Thalassery · 160 kVA USS HT · 62.5 kVA DG</p>
-                    <p>Sanction date: 3 January 2024</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">44</span>
-                    <h3>Bami Foods LLP & Yara Hyper Market</h3>
-                    <p>Kondotty · 160 kVA HT · 125 kVA and 30 kVA DG</p>
-                    <p>Sanction date: 17 December 2021</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">45</span>
-                    <h3>Azad Gold & Diamond</h3>
-                    <p>Sanction date: 20 January 2020</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">46</span>
-                    <h3>Royal Convention Centre</h3>
-                    <p>Pattambi · 100 kVA LT · 380 kVA and 82.5 kVA DG</p>
-                    <p>Load management, panel automation, generator synchronising, plumbing, sanitation, cable tray installation, HVAC consultancy and CCTV surveillance.</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">47</span>
-                    <h3>PKM Arcade</h3>
-                </article>
-
-                <!-- PROJECT 48 -->
-
-                <article class="project-item">
-                    <span class="service-number">48</span>
-                    <h3>Heart Malabar Super Speciality Hospital</h3>
-                    <img src="images/heart-malabar-hospital.PNG" alt="Heart Malabar Super Speciality Hospital, Kottakkal" class="project-image">
-                    <p>Palathara, Kottakkal</p>
-                    <p><strong>Project Scope of Work</strong></p>
-                    <p><strong>1. Transformer Installation:</strong> Installation of 750 KVA & 630 KVA transformers, including associated electrical infrastructure and power distribution arrangements.</p>
-                    <p><strong>2. HT Electrical System:</strong> Supply, installation and commissioning of VCB (Vacuum Circuit Breaker) multi-panel systems for reliable HT power distribution and protection.</p>
-                    <p><strong>3. DG Set Installation:</strong> Installation and integration of 650 KVA & 500 KVA Diesel Generator Sets to ensure reliable standby power supply.</p>
-                    <p><strong>4. MSB Panel Board Installation:</strong> Supply, installation and commissioning of Main Switch Board (MSB) panel boards, including associated power distribution and control arrangements.</p>
-                    <p><strong>5. Electrical Power Distribution:</strong> Complete electrical power distribution arrangements, including necessary interconnections, protection systems and associated electrical infrastructure.</p>
-                    <p><strong>6. Testing & Commissioning:</strong> Testing, inspection and commissioning of installed electrical equipment and systems to ensure safe and reliable operation.</p>
-                    <p><strong>7. Standards & Compliance:</strong> Execution of all associated works in accordance with applicable Indian Standards (IS), relevant GCC standards and statutory electrical safety requirements.</p>
-                </article>
-
-                <!-- PROJECT 49 -->
-
-                <article class="project-item">
-                    <span class="service-number">49</span>
-                    <h3>Flora Fantasia</h3>
-                    <img src="images/flora-fantasia.PNG" alt="Flora Fantasia, Vengad, Valanchery" class="project-image">
-                    <p>Vengad, Valanchery</p>
-                    <p><strong>Project Scope of Work</strong></p>
-                    <p><strong>1. Transformer Installation:</strong> 630 KVA Transformer.</p>
-                    <p><strong>2. DG Set Installation:</strong> 380 KVA & 125 KVA Diesel Generator Sets.</p>
-                    <p><strong>3. HT & LT Panel Installation:</strong> Complete HT & LT panel installation works.</p>
-                    <p><strong>4. Panel Automation & Load Management:</strong> Complete panel automation & load management using RS-485 & RS-232 MODBUS communication protocols.</p>
-                    <p><strong>5. Standards & Compliance:</strong> Complete works in accordance with applicable IS & GCC standards.</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">50</span>
-                    <h3>Shaji Villa</h3>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">51</span>
-                    <h3>MRC Enterprises</h3>
-                    <p>Vengad, Valanchery · 160 kVA LT · 62.5 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">52</span>
-                    <h3>Gazal Plaza Auditorium</h3>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">53</span>
-                    <h3>Safa Convention Centre</h3>
-                    <p>Koppam, Palakkad · 100 kVA USS LT · 250 kVA and 62.5 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">54</span>
-                    <h3>Saga Engineering</h3>
-                    <p>Kumbidi, Palakkad · 100 kVA LT · 125 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">55</span>
-                    <h3>Basith Wedding Mall</h3>
-                    <p>Poongotukulam, Tirur</p>
-                    <p>250 kVA HT · 250 kVA and 125 kVA DG · 100 kW Solar · 11 kV 630A 3-way RMU</p>
-                    <p>Load management, panel automation, cable tray installation, HVAC consultancy and CCTV surveillance.</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">56</span>
-                    <h3>Thajul Ulama Tower</h3>
-                    <p>Edarikkode, Kottakkal · 125 kVA and 35 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">57</span>
-                    <h3>Sarada Arcade</h3>
-                    <p>Edappal · 2 × 180 kVA DG sets</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">58</span>
-                    <h3>Yara Hyper</h3>
-                    <p>Erode, Tamil Nadu · 125 kVA DG</p>
-                    <p>Load management, panel automation, cable tray installation and CCTV surveillance.</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">59</span>
-                    <h3>New Light Tower</h3>
-                    <p>Chembra Road, Tirur</p>
-                    <p>2 × 200 kVA USS · 125 kVA DG · 100 kW Solar · 11 kV 630A 3-way RMU</p>
-                    <p>Load management, panel automation and HVAC consultancy.</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">60</span>
-                    <h3>VPM Arcade</h3>
-                    <p>Poongotukulam, Tirur · 200 kVA USS · 30 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">61</span>
-                    <h3>Kaliyadan Tower</h3>
-                    <p>Kumaranpadi, Tirur · 160 kVA USS · 82.5 kVA DG</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">62</span>
-                    <h3>Pastel Bridal Heritage (AAK Tower)</h3>
-                    <p>Thazhepalam, Tirur</p>
-                    <p>315 kVA USS · 320 kVA DG · 20 kW Solar</p>
-                    <p>Load management, panel automation, cable tray installation, HVAC consultancy and CCTV surveillance.</p>
-                </article>
-
-                <!-- PROJECT 63 -->
-
-                <article class="project-item">
-                    <span class="service-number">63</span>
-                    <h3>Delhi Public School, Kochi</h3>
-                    <img src="images/delhi-public-school.PNG" alt="Delhi Public School, Aluva, Ernakulam" class="project-image">
-                    <p>Aluva, Ernakulam</p>
-                    <p><strong>Project Scope of Work</strong></p>
-                    <p><strong>1. Transformer Installation:</strong> 750 KVA USS Transformer.</p>
-                    <p><strong>2. DG Set Installation:</strong> 500 KVA & 250 KVA Diesel Generator Sets.</p>
-                    <p><strong>3. RMU Installation:</strong> 11 KV, 630A, 2-Way RMU.</p>
-                    <p><strong>4. Panel Automation & Communication:</strong> Complete panel automation & protocol-based communication system.</p>
-                    <p><strong>5. Cable Management System:</strong> Complete cable management system using GI perforated cable trays.</p>
-                    <p><strong>6. Standards & Compliance:</strong> Complete works in accordance with applicable IS & GCC standards.</p>
-                </article>
-
-                <article class="project-item">
-                    <span class="service-number">64</span>
-                    <h3>A H M Glass House</h3>
-                    <p>Kanjippura, Valanchery · 750 kVA USS</p>
-                </article>
-
-
-                <!-- PROJECT 65: AKSHARA APARTMENTS -->
-
-                <article class="project-item">
-
-                    <span class="service-number">65</span>
-
-                    <h3>AKSHARA APARTMENTS – TIRUR</h3>
-
-                    <img
-                        src="images/akshara-apartments.WEBP"
-                        alt="Akshara Apartments, Tirur"
-                        class="project-image"
-                    >
-
-                    <p><strong>Project Scope of Work</strong></p>
-
-                    <p><strong>1. Transformer Installation:</strong> 400 KVA USS Transformer.</p>
-
-                    <p><strong>2. DG Set Installation:</strong> 125 KVA Diesel Generator Set.</p>
-
-                    <p><strong>3. RMU Installation:</strong> 11 KV, 630A, 2-Way RMU.</p>
-
-                    <p><strong>4. Load Management & Automation:</strong> Complete load management system and panel automation using RS-485 communication protocol.</p>
-
-                    <p><strong>5. Cable Tray Works:</strong> GI perforated cable tray supply and installation.</p>
-
-                    <p><strong>6. HVAC Consultancy:</strong> Consultancy services for HVAC works.</p>
-
-                    <p><strong>7. CCTV Surveillance:</strong> Complete CCTV surveillance, monitoring and security system.</p>
-
-                    <p><strong>8. Standards & Compliance:</strong> Complete electrical and associated works in accordance with applicable IS and GCC standards.</p>
-
-                </article>
-
-
-                <!-- PROJECT 66: YARA HYPER - TIRURANGADI -->
-
-                <article class="project-item">
-
-                    <span class="service-number">66</span>
-
-                    <h3>Yara Hyper – Tirurangadi</h3>
-
-                    <img
-                        src="images/yara-hyper-tirurangadi.PNG"
-                        alt="Yara Hyper, Tirurangadi, Malappuram"
-                        class="project-image"
-                    >
-
-                    <p>Tirurangadi, Malappuram</p>
-
-                    <p><strong>Project Scope of Work</strong></p>
-
-                    <p><strong>1. Transformer Installation:</strong> 250 KVA, 11 KV / 433 V indoor cast-resin transformer with OLTC.</p>
-
-                    <p><strong>2. DG Set Installation:</strong> 125 KVA & 62.5 KVA DG sets (415 V, 3-phase, 4-wire, 50 Hz).</p>
-
-                    <p><strong>3. HT/LT Power Distribution:</strong> Complete HT/LT power distribution system and associated electrical infrastructure.</p>
-
-                    <p><strong>4. Automatic Power Management:</strong> Complete automatic standby power management and DG integration.</p>
-
-                    <p><strong>5. Standards & Compliance:</strong> All works executed in accordance with applicable IS & GCC standards.</p>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- CONTACT CALL TO ACTION -->
-
-        <section class="contact section">
-
-            <p class="eyebrow">HAVE A PROJECT?</p>
-
-            <h2>Let's Work Together.</h2>
-
-            <p>
-                Contact 4Safe Associates for your engineering
-                and contracting requirements.
-            </p>
-
-            <a href="contact.html" class="primary-button">
-                CONTACT OUR TEAM
-            </a>
-
-        </section>
-
-    </main>
-
-
-    <!-- PROJECT DETAILS POPUP -->
-
-    <dialog id="project-modal" class="project-modal">
-
-        <div class="project-modal-header">
-
-            <p class="eyebrow">PROJECT INFORMATION</p>
-
-            <button type="button"
-                id="close-project-modal"
-                class="project-modal-close"
-                aria-label="Close popup">
-                &times;
-            </button>
-
-        </div>
-
-        <div id="project-modal-content"></div>
-
-        <button type="button"
-            id="modal-close-button"
-            class="primary-button">
-            CLOSE
-        </button>
-
-    </dialog>
-
-
-    <!-- FOOTER -->
-
-    <footer class="footer">
-
-        <p>4SAFE ASSOCIATES</p>
-
-        <small>ENGINEERS & CONTRACTORS</small>
-
-        <p class="copyright">
-            © 2026 4Safe Associates. All rights reserved.
-        </p>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script>
-
-        const projectModal = document.getElementById("project-modal");
-        const modalContent = document.getElementById("project-modal-content");
-
-        // Select all project cards
-        const projectCards = document.querySelectorAll(".project-item");
-
-        // Open popup when a project is clicked
-        projectCards.forEach(function (project) {
-
-            project.addEventListener("click", function () {
-
-                // Copy the selected project's contents
-                modalContent.innerHTML = project.innerHTML;
-
-                // Remove the project number
-                const number = modalContent.querySelector(".service-number");
-
-                if (number) {
-                    number.remove();
-                }
-
-                // Open the popup
-                projectModal.showModal();
-
-            });
-
-        });
-
-
-        // Close using the X button
-        document.getElementById("close-project-modal")
-            .addEventListener("click", function () {
-
-                projectModal.close();
-
-            });
-
-
-        // Close using the CLOSE button
-        document.getElementById("modal-close-button")
-            .addEventListener("click", function () {
-
-                projectModal.close();
-
-            });
-
-
-        // Close by clicking outside the popup
-        projectModal.addEventListener("click", function (event) {
-
-            if (event.target === projectModal) {
-                projectModal.close();
-            }
-
-        });
-
-
-        // Clear old information when popup closes
-        projectModal.addEventListener("close", function () {
-
-            modalContent.innerHTML = "";
-
-        });
-
-    </script>
-
-    <script src="script.js"></script>
-
+<a href="index.html" class="logo" aria-label="4Safe Associates Home">
+<span>4SAFE</span> ASSOCIATES
+<small>ENGINEERS & CONTRACTORS</small>
+</a>
+
+<button class="menu-toggle" id="menu-toggle"
+aria-label="Open navigation menu"
+aria-expanded="false"
+aria-controls="navigation">
+☰
+</button>
+
+<nav class="navigation" id="navigation" aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="about.html">About Us</a>
+<a href="services.html">Services</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="expertise.html">Expertise</a>
+<a href="contact.html" class="nav-contact">Contact Us</a>
+</nav>
+
+</header>
+
+<main id="main-content">
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+
+<div class="page-banner-content">
+<p class="eyebrow">OUR EXPERIENCE</p>
+
+<h1>Our Projects</h1>
+
+<p>
+A portfolio of engineering and contracting
+projects across different sectors.
+</p>
+</div>
+
+</section>
+
+<!-- PROJECT INTRODUCTION -->
+<section class="section">
+
+<div class="section-heading">
+
+<p class="eyebrow">PROJECT PORTFOLIO</p>
+
+<h2>Our Work & Experience</h2>
+
+<p>
+Our project portfolio includes commercial,
+industrial, healthcare, educational and
+institutional establishments.
+</p>
+
+<p>Select a project to view its details.</p>
+
+</div>
+
+<!-- PROJECT LIST -->
+<div class="project-list">
+
+<!-- Project 01 -->
+<article class="project-item">
+<span class="service-number">01</span>
+<h3>OLIVE INTERNATIONAL CONVENTION CENTER</h3>
+
+<img src="images/olive-international-convention-center.jpeg"
+alt="Olive International Convention Center"
+class="project-image" loading="lazy">
+
+<p>(Largest fully centralized A/C Convention center in Malappuram)</p>
+<p>Location : Kuttippuram, Moodaal</p>
+<p>Load: 100kVA(LT), DG 250kVA, 125kVA x 3nos</p>
+<p>Complete Load management system and panel automation using RS485 protocol and RS232 MOD BUS communication.</p>
+<p>Synchronizing Panel for Generators.</p>
+</article>
+
+<!-- Project 02 -->
+<article class="project-item">
+<span class="service-number">02</span>
+<h3>N.V.MALL (Multi facilitated shopping mall)</h3>
+
+<img src="images/nvmall.jpeg"
+alt="N.V. Mall"
+class="project-image" loading="lazy">
+
+<p>Location : Tanur</p>
+<p>Load:630kVA (HT/LT), DG:250kVA</p>
+<p>Complete Load management system and panel automation using RS485 protocol and RS232 MOD BUS communication.</p>
+<p>Complete CCTV surveillance and monitoring</p>
+<p>GI Perforated Cable Tray Installation.</p>
+<p>GI Conduit Wiring.</p>
+<p>Complete plumbing, Sanitation system.</p>
+<p>Complete work under IS and GCC standard.</p>
+<p>Consultant for HVAC</p>
+</article>
+
+<!-- Project 03 -->
+<article class="project-item">
+<span class="service-number">03</span>
+<h3>DARUSSALAM MALL (G+4 building)</h3>
+
+<img src="images/darussalam-mall.jpeg"
+alt="Darussalam Mall"
+class="project-image" loading="lazy">
+
+<p>Location : Tirur</p>
+<p>Sanction Date : 29.03.2017</p>
+<p>Load::400kVA (HT), DG:250kVA&125kVA</p>
+<p>Complete Load management system and panel automation using RS485 protocol communication.</p>
+<p>Complete CCTV surveillance and monitoring</p>
+<p>Complete Cable management system using GI Perforated Cable Tray Installation.</p>
+<p>Complete plumbing, Sanitation system & water fountain</p>
+<p>Complete work done in IS and GCC standard.</p>
+</article>
+
+<!-- Project 04 -->
+<article class="project-item">
+<span class="service-number">04</span>
+<h3>C.K TOWER (B+G+3 building)</h3>
+
+<img src="images/ck-tower.jpeg"
+alt="C.K Tower"
+class="project-image" loading="lazy">
+
+<p>Location : Tirur</p>
+<p>Sanction Date : 25.02.2017</p>
+<p>Load::160kVA (LT), DG:100kVA</p>
+<p>Complete panel automation using RS485 protocol communication.</p>
+<p>Complete Cable management system using GI Perforated Cable Tray Installation.</p>
+<p>Complete plumbing, Sanitation system.</p>
+<p>Incinerator installed for Load: 100 kg.</p>
+<p>Complete work done in IS and GCC standard.</p>
+</article>
+
+<!-- Project 05 -->
+<article class="project-item">
+<span class="service-number">05</span>
+<h3>PARAYIL RESIDENCE</h3>
+
+<img src="images/parayil-residence.jpeg"
+alt="Parayil Residence"
+class="project-image" loading="lazy">
+
+<p>Location : Palachiramadu, Edarikode</p>
+<p>Sanction Date : 16.12.2017</p>
+<p>Load::200kVA (HT), DG:20kVA</p>
+<p>Complete panel automation using Ethernet protocol communication.</p>
+<p>Complete electrical work</p>
+<p>Complete work under IS and GCC standard.</p>
+</article>
+
+<!-- Project 06 -->
+<article class="project-item">
+<span class="service-number">06</span>
+<h3>KVR VILLA (G+2 storey villa)</h3>
+
+<img src="images/kvr-villa.jpeg"
+alt="KVR Villa"
+class="project-image" loading="lazy">
+
+<p>Location : Perinthalmanna</p>
+<p>Sanction Date : 12.08.2016</p>
+<p>Load::160kVA (LT), DG:82.5kVA</p>
+<p>Complete panel automation using RS485 protocol communication.</p>
+<p>Complete electrical work</p>
+<p>Complete Air conditioning</p>
+<p>Complete work under IS and GCC standard.</p>
+</article>
+
+<!-- Project 07 -->
+<article class="project-item">
+<span class="service-number">07</span>
+<h3>BOON INN</h3>
+
+<img src="images/boon-inn.jpeg"
+alt="Boon Inn"
+class="project-image" loading="lazy">
+
+<p>Location : Parambilangadi, Kottakkal</p>
+<p>Sanction Date : 09.01.2018</p>
+<p>Load::400kVA (HT), DG:125kVA,82.5kVA</p>
+<p>Complete Load management system and panel automation using RS485 protocol and</p>
+<p>Complete Cable management system using GI Perforated Cable Tray Installation.</p>
+<p>Complete work done in IS and GCC standard.</p>
+</article>
+
+<!-- Project 08 -->
+<article class="project-item">
+<span class="service-number">08</span>
+<h3>DARUSSALAM GREEN HOUSE (G+2 building)</h3>
+
+<img src="images/darussalam-green-house.jpeg"
+alt="Darussalam Green House"
+class="project-image" loading="lazy">
+
+<p>Location : Tirur, KG Padi</p>
+<p>Sanction Date : 05.05.2016</p>
+<p>Load::100kVA (LT), DG: 30 kVA</p>
+<p>Complete LT Panel installation, testing & commissioning</p>
+<p>Complete work done in IS and GCC standard.</p>
+</article>
+<!-- Project 09 -->
+<article class="project-item">
+<h3>09. AMANA TOWER</h3>
+
+<img src="images/amana-tower.jpeg"
+alt="Amana Tower" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : AMANA TOWER (B+G+3 building)</p>
+<p>Location : Valanchery</p>
+<p>Sanction Date : 23.09.2017</p>
+<p>Load::315kVA (HT), DG:125kVA,30kVA</p>
+<p>Complete panel automation using RS485 protocol communication.</p>
+<p>GI Perforated Cable Tray Installation.</p>
+<p>Complete plumbing, Sanitation system.</p>
+<p>Complete work under IS and GCC standard.</p>
+</div>
+</article>
+
+<!-- Project 10 -->
+<article class="project-item">
+<h3>10. HAYATH TOWER</h3>
+
+<img src="images/hayath-tower.jpeg"
+alt="Hayath Tower" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : HAYATH TOWER (Hayath Gold&diamonds) (B+G+3 building)</p>
+<p>Location : Valanchery</p>
+<p>Sanction Date : 23.05.2018</p>
+<p>Load::315kVA (HT), DG:40kVA</p>
+<p>Complete panel automation using RS485 protocol communication.</p>
+<p>Complete Cable management system using GI Perforated Cable Tray Installation.</p>
+<p>Complete plumbing, Sanitation system.</p>
+<p>Complete HT/LT Panel installation, testing & commissioning</p>
+<p>Complete work done in IS and GCC standard.</p>
+</div>
+</article>
+
+<!-- Project 11 -->
+<article class="project-item">
+<h3>11. ABC MOTORS</h3>
+
+<img src="images/abc-motors.jpeg"
+alt="ABC Motors" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : ABC MOTORS (Royal enfield bullet showroom)</p>
+<p>Location : Tirur</p>
+<p>Sanction Date : 06.06.2016</p>
+<p>Load::100kVA (LT), DG:62.5kVA</p>
+<p>Complete panel automation using RS485 protocol communication.</p>
+<p>Complete CCTV surveillance and monitoring, Voice and DATA Communication</p>
+<p>Complete Cable management system using Gi Perforated Cable Tray Installation.</p>
+<p>Complete plumbing, Sanitation system.</p>
+<p>Complete work done in IS and GCC standard.</p>
+</div>
+</article>
+
+<!-- Project 12 -->
+<article class="project-item">
+<h3>12. CROWN CONVENTION CENTRE</h3>
+
+<img src="images/crown-convention-centre.jpeg"
+alt="Crown Convention Centre" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : CROWN CONVENTION CENTRE (Fully air conditioned)</p>
+<p>Location : Tirur, Moochikkal</p>
+<p>Sanction Date : 25.02.2017</p>
+<p>Load: 100kVA (LT), DG: 250 KVA, 140KVA, 20KVA</p>
+<p>Complete load management system & panel automation using RS485 protocol communication.</p>
+<p>Complete HT/LT Panel installation, testing & commissioning.</p>
+<p>Complete work done in IS standard.</p>
+</div>
+</article>
+
+<!-- Project 13 -->
+<article class="project-item">
+<h3>13. HEART MALABAR & KALLIYATH HOSPITAL</h3>
+
+<img src="images/heart-malabar-kalliyath-hospital.jpeg"
+alt="Heart Malabar and Kalliyath Hospital"
+class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : HEART MALABAR & KALLIYATH HOSPITAL</p>
+<p>Location : Tirur</p>
+<p>Sanction Date : 25.10.2017</p>
+<p>Load:250kVA (HT), DG:250kVA,62.5kVA</p>
+<p>Complete Cable management system using GP Cable Tray Installation.</p>
+<p>Complete & panel automation using RS485 protocol communication</p>
+<p>LT panel board installation, testing & commissioning.</p>
+<p>Complete work done in IS standard</p>
+</div>
+</article>
+
+<!-- Project 14 -->
+<article class="project-item">
+<h3>14. DARUSSALAM WHITE HOUSE</h3>
+
+<img src="images/darussalam-white-house.jpeg"
+alt="Darussalam White House" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : DARUSSALAM WHITE HOUSE (Luxury flats)</p>
+<p>Location : Tirur</p>
+<p>Sanction Date : 06.03.2014</p>
+<p>Load::250kVA (HT), DG:15kVA</p>
+<p>Consultant for electrical work</p>
+<p>Complete plumbing, Sanitation system.</p>
+<p>Incinerator installed for Load: 150 kg.</p>
+<p>Complete work done in IS standard.</p>
+</div>
+</article>
+
+<!-- Project 16 -->
+<article class="project-item">
+<h3>16. POPULAR HYUNDAI</h3>
+
+<img src="images/popular-hyundai.jpeg"
+alt="Popular Hyundai" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : POPULAR HYUNDAI</p>
+<p>Location : Moochikkal, Tirur</p>
+<p>Sanction Date : 16.10.2018</p>
+<p>Load::160kVA (LT), DG:125kVA</p>
+<p>Complete Cable management system using GI Perforated Cable Tray Installation.</p>
+<p>Complete plumbing, Sanitation system.</p>
+<p>Complete work done in IS and GCC standard.</p>
+</div>
+</article>
+
+<!-- Project 17 -->
+<article class="project-item">
+<h3>17. KHMHSS ALATHIYUR</h3>
+
+<img src="images/khmhss-alathiyur.jpeg"
+alt="KHMHSS Alathiyur" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : KHMHSS ALATHIYUR</p>
+<p>Location : Alathiyur</p>
+<p>Sanction Date : 26.06.2015</p>
+<p>Load:160kVA (LT), DG:30kVA</p>
+<p>Complete panel automation using RS485 protocol communication.</p>
+<p>Complete LT Panel installation, testing & commissioning.</p>
+<p>Complete Cable management system using GI Perforated Cable Tray Installation.</p>
+<p>Complete plumbing, Sanitation system.</p>
+<p>Complete work done in IS and GCC standard.</p>
+</div>
+</article>
+
+<!-- Project 19 -->
+<article class="project-item">
+<h3>19. BASITH SILKS</h3>
+
+<img src="images/basith-silks.jpeg"
+alt="Basith Silks" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : BASITH SILKS (fully Air Conditioned)</p>
+<p>Location : Tirur</p>
+<p>Load::160kVA (LT), DG:62.5kVA</p>
+<p>Complete panel automation using RS485 protocol communication.</p>
+<p>Complete LT Panel installation, testing & commissioning.</p>
+<p>Complete plumbing, Sanitation system.</p>
+<p>Complete work done in IS standard.</p>
+</div>
+</article>
+
+<!-- Project 20 -->
+<article class="project-item">
+<h3>20. KVR TOWER</h3>
+
+<img src="images/kvr-tower.jpeg"
+alt="KVR Tower" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : KVR TOWER (Bajaj bike showroom)</p>
+<p>Location : Angadipuram</p>
+<p>Sanction Date : 24.08.2011</p>
+<p>Load::100kVA (LT), DG:62.5kVA</p>
+<p>Electrical installation</p>
+<p>Complete work done in IS standard.</p>
+</div>
+</article>
+
+<!-- Project 21 -->
+<article class="project-item">
+<h3>21. KVR AUTO CARS – TIRUR</h3>
+
+<img src="images/kvr-auto-cars-tirur.jpeg"
+alt="KVR Auto Cars Tirur" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : KVR AUTO CARS (Maruti Suzuki Showroom)</p>
+<p>Location : Tirur, Moochikkal</p>
+<p>Sanction Date : 08.09.2011</p>
+<p>Load::160kVA (LT),DG:62.5kVA</p>
+<p>Complete LT panel installation, testing & commissioning</p>
+<p>Complete Cable management system using MS Ladder Cable Tray Installation.</p>
+<p>Complete work done in IS standard.</p>
+</div>
+</article>
+
+<!-- Project 22 -->
+<article class="project-item">
+<h3>22. KVR AUTO CARS – PERINTHALMANNA</h3>
+
+<img src="images/kvr-auto-cars-perinthalmanna.jpeg"
+alt="KVR Auto Cars Perinthalmanna"
+class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : KVR AUTO CARS (Maruti Suzuki Showroom)</p>
+<p>Location : Perinthalmanna</p>
+<p>Sanction Date : 22.05.2015</p>
+<p>Load::160kVA (LT), DG:62.5kVA</p>
+<p>Complete LT panel installation, testing & commissioning</p>
+<p>Complete Cable management system using MS Ladder Cable Tray Installation.</p>
+<p>Complete work done in IS standard.</p>
+</div>
+</article>
+
+<!-- Project 23 -->
+<article class="project-item">
+<h3>23. MADEENA TOWER</h3>
+
+<img src="images/madeena-tower.jpeg"
+alt="Madeena Tower" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : MADEENA TOWER (B+G+3 building)</p>
+<p>Location : Tirur</p>
+<p>Sanction Date : 04.12.2014</p>
+<p>Load::100kVA (LT)</p>
+<p>Complete LT panel installation, testing & commissioning</p>
+<p>Complete plumbing, Sanitation system.</p>
+<p>Complete work done in IS standard.</p>
+</div>
+</article>
+<!-- Project 28 -->
+<article class="project-item">
+<h3>28. THUNCHAN RESIDENCY</h3>
+<img src="images/thunchan-residency.PNG"
+alt="Thunchan Residency" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : THUNCHAN RESIDENCY</p>
+<p>Location : Thunchanparamb, Tirur</p>
+<p>LOAD: 200 kVA USS, 125KVA DG SET, 100KW SOLAR, 11KV 630A, 2 WAY RMU</p>
+<p>Complete Load Management System &Panel Automation Using RS 485 Protocol</p>
+<p>GI Perforated Cable Tray installation Works</p>
+<p>Consultant For HVAC Works</p>
+<p>Complete CCTV Surveillance and Monitoring</p>
+<p>Complete Works under IS and GCC Standard</p>
+</div>
+</article>
+
+<!-- Project 30 -->
+<article class="project-item">
+<h3>30. NATIONAL RADIO ELECTRONICS – KONDOTTY</h3>
+<img src="images/national-radio-electronics-kondotty.jpeg"
+alt="National Radio Electronics Kondotty" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : NATIONAL RADIO ELECTRONICS</p>
+<p>Location : Kondotty</p>
+<p>Sanction Date : 02.03.2022</p>
+<p>Load: 100kVA, 45kVA DG Set</p>
+<p>Complete Cable management system using GP Cable Tray Installation.</p>
+<p>Complete & panel automation using RS485 protocol communication</p>
+<p>LT panel board installation, testing & commissioning.</p>
+<p>Complete work done in IS standard</p>
+</div>
+</article>
+
+<!-- Project 31 -->
+<article class="project-item">
+<h3>31. PARAKKAL CONVENTION CENTRE</h3>
+<img src="images/parakkal-convention-centre.jpeg"
+alt="Parakkal Convention Centre" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project: PARAKKAL CONVENTION CENTRE</p>
+<p>Location : Kavumppuram</p>
+<p>Sanction Date : 27.01.2022</p>
+<p>Load: 100kVA (LT), 45kVA and 125 kVA DG Set</p>
+<p>Complete Load Management System & Panel Automation Using RS 485 Protocol</p>
+<p>Sychronising Panels For Generators</p>
+<p>Complete Plumbing & Sanitation System Works</p>
+<p>GI Perforated Cable Tray Installation Works</p>
+<p>Consultant For HVAC Works</p>
+<p>Complete Works Under IS And GCC Standards</p>
+<p>Complete CCTV Surveillance & Monitoring Works</p>
+<p>Consultant For Fire Fighting Works</p>
+</div>
+</article>
+
+<!-- Project 32 -->
+<article class="project-item">
+<h3>32. YARA MALL</h3>
+<img src="images/yara-mall.PNG" 
+alt="Yara Mall" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : YARA MALL</p>
+<p>Location : Valanchery</p>
+<p>Sanction Date : 22.01.2022</p>
+<p>Load:: 630KVA (HT), DG 320 KVA, 200KVA & 62.5KVA</p>
+<p>Complete Load Management System & Panel Automation Using RS 485 Protocol Protocol & RS 232 MOD BUS Communication</p>
+<p>GI Perforated Cable Tray Installation</p>
+<p>Complete CCTV Surveillance & Monitoring</p>
+<p>Synchronizing Panel For Generators</p>
+<p>Complete Works Under IS And GCC Standards</p>
+</div>
+</article>
+
+<!-- Project 34 -->
+<article class="project-item">
+<h3>34. OKEYS AVENUE</h3>
+<img src="images/okeys-avenue.jpeg"
+alt="Okeys Avenue" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : OKEYS AVENUE</p>
+<p>Location : Valanchery</p>
+<p>Load: 160kVA USS (HT), DG 125kVA</p>
+<p>Load: Panel Automation Using RS 485 Protocol Communication</p>
+<p>Complete Table Management System Using GI Perforated Cable Tray Installation</p>
+<p>Complete Works Done In IS And GCC Standareds</p>
+</div>
+</article>
+
+<!-- Project 35 -->
+<article class="project-item">
+<h3>35. PARAYIL VENTURES (NESTO HYPERMARKET)</h3>
+<img src="images/parayil-ventures-nesto-hypermarket.jpeg"
+alt="Parayil Ventures Nesto Hypermarket" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : PARAYIL VENTURES (NESTO HYPERMARKET)</p>
+<p>Location : Kottakkal</p>
+<p>Sanction Date : 12.12.2023</p>
+<p>Load: 1250kVA USS (HT, LT Control Panel Boards)</p>
+<p>Complete Load Management System &Panel Automation Using RS 485 Protocol</p>
+<p>Synchronising Panel for Generators</p>
+<p>GI Perforated Cable Tray installation Works</p>
+<p>Complete CCTV Surveillance and Monitoring</p>
+<p>Complete Works under IS and GCC Standard</p>
+</div>
+</article>
+
+<!-- Project 37 -->
+<article class="project-item">
+<h3>37. BAMI FOODS LLP AND YARA HYPER MARKET</h3>
+<img src="images/bami-foods-llp-yara-hyper-market.jpeg"
+alt="Bami Foods LLP and Yara Hyper Market" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project: BAMI FOODS LLP AND YARA HYPER MARKET</p>
+<p>Location : Kondotty</p>
+<p>Sanction Date : 17.12.2021</p>
+<p>LOAD: 160 kVA (HT), 125kVA and 30kVA DG Set</p>
+<p>Complete panel automation protocol communication</p>
+<p>Complete Works Done In IS And GCC Standareds</p>
+<p>Cable management system using GI Perforated Cable Tray</p>
+</div>
+</article>
+
+<!-- Project 38 -->
+<article class="project-item">
+<h3>38. AZAD GOLD & DIAMOND</h3>
+<img src="images/azad-gold-diamond.jpeg"
+alt="Azad Gold and Diamond" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : AZAD GOLD & DIAMOND</p>
+<p>Location : Thazhepalam, Tirur</p>
+<p>Sanction Date : 20.01.2020</p>
+<p>Load:: DG 62.5 KVA</p>
+<p>Complete Works Done In IS And GCC Standards</p>
+<p>Complete Table Management System Using GI Perforated Cable Tray Installation</p>
+</div>
+</article>
+
+<!-- Project 39 -->
+<article class="project-item">
+<h3>39. ROYAL CONVENTION CENTRE</h3>
+<img src="images/royal-convention-centre.jpeg"
+alt="Royal Convention Centre" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project: ROYAL CONVENTION CENTRE</p>
+<p>Location : PATTAMBI</p>
+<p>Load: 100kVA (LT) 380kVA and 82.5kVA DG Set</p>
+<p>Complete Load Management System &Panel Automation Using RS 485 Protocol</p>
+<p>Synchronising Panel for Generators</p>
+<p>Complete Plumbing & Sanitation System Works</p>
+<p>GI Perforated Cable Tray installation Works</p>
+<p>Consultant For HVAC Works</p>
+<p>Complete CCTV Surveillance and Monitoring</p>
+<p>Complete Works under IS and GCC Standard</p>
+</div>
+</article>
+
+<!-- Project 40 -->
+<article class="project-item">
+<h3>40. PKM ARCADE</h3>
+<img src="images/pkm-arcade.jpeg"
+alt="PKM Arcade" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project: PKM ARCADE</p>
+<p>Location : Poongotukulam, Tirur</p>
+<p>Load: 100 KVA (LT), DG: 62.5 KVA</p>
+<p>Complete Plumbing & Sanitation Works</p>
+<p>Complete panel Commisioning & Installation</p>
+<p>Cable management system using GI Perforated Cable Tray</p>
+</div>
+</article>
+
+<!-- Project 41 -->
+<article class="project-item">
+<h3>41. HEART MALABAR SUPER SPECIALITY HOSPITAL</h3>
+<img src="images/heart-malabar-super-speciality-hospital.jpeg"
+alt="Heart Malabar Super Speciality Hospital" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : HEART MALABAR SUPER SPECIALITY HOSPITAL</p>
+<p>Location : Palathara, Kottakkal</p>
+<p>Load:: 750KVA Transformer, VCB Multipanel, 650KVA & 500 KVA</p>
+<p>Load:: 630KVA Transformer, MSB Panel Board Installation</p>
+<p>Complete Works under IS and GCC Standard</p>
+</div>
+</article>
+
+<!-- Project 42 -->
+<article class="project-item">
+<h3>42. FLORA FANTASIA</h3>
+<img src="images/flora-fantasia.PNG"
+alt="Flora Fantasia" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : FLORA FANTASIA</p>
+<p>Location : Vengad, Valanchery</p>
+<p>Load:: 630KVA Transformer, 380 KVA & 125KVA DG SET</p>
+<p>Load:: HT & LT Panel Installation</p>
+<p>Complete Panel automation & load management using RS 485 protocol & RS 232 MODBUS communication</p>
+<p>Complete Works under IS and GCC Standard</p>
+</div>
+</article>
+
+<!-- Project 43 -->
+<article class="project-item">
+<h3>43. SHAJI VILLA</h3>
+<img src="images/shaji-villa.jpeg"
+alt="Shaji Villa" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : SHAJI VILLA</p>
+<p>Location : B.P Angadi</p>
+<p>Load:: 100kVA (HT), DG: 82.5kVA</p>
+<p>Complete Load management system and panel automation using RS485 protocol and Complete Cable management system using GI Perforated Cable Tray Installation.</p>
+<p>Complete work done in IS and GCC standard.</p>
+</div>
+</article>
+<!-- Project 45 -->
+<article class="project-item">
+<h3>45. GAZAL PLAZA AUDITOIUM</h3>
+<img src="images/gazal-plaza-auditoium.jpeg"
+alt="Gazal Plaza Auditorium" class="project-image" loading="lazy">
+<div class="project-details">
+<p>Project : GAZAL PLAZA AUDITOIUM</p>
+<p>Location : Thavanoor</p>
+<p>Load:: 100KVA(LT), DG160 KVA & 62.5KVA</p>
+<p>Complete Load Management System & Panel Automation Using RS 485 Protocol</p>
+<p>Complete CCTV Surveillance And Monitoring</p>
+<p>GI Perforae Cable Tray Installation</p>
+<p>Synchornising Panel For Generators</p>
+<p>Complete Plumbing And Sanitation System Works</p>
+<p>Complete Works Under IS And GCC Standard</p>
+<p>Consultant For HVAC Works</p>
+</div>
+</article>
+
+<!-- Project 46 -->
+<article class="project-item">
+<h3>46. SAFA CONVENTION CENTRE</h3>
+<img src="images/safa-convention-centre.jpeg"
+alt="Safa Convention Centre" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project: SAFA CONVENTION CENTRE</p>
+<p>Location : Koppam - Palakkad</p>
+<p>LOAD: 100 kVA USS (LT), DG: 250 and 62.5 kVA</p>
+<p>Complete panel automation protocol communication</p>
+<p>Complete Works Done In IS And GCC Standareds</p>
+<p>Cable management system using GI Perforated Cable Tray</p>
+</div>
+</article>
+
+<!-- Project 48 -->
+<article class="project-item">
+<h3>48. BASITH WEDDING MALL</h3>
+<img src="images/basith-wedding-mall.jpeg"
+alt="Basith Wedding Mall" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : BASITH WEDDING MALL</p>
+<p>Location : Poongotukulam, Tirur</p>
+<p>Load: 250kVA (HT) 250kVA and 125kVA DG Set, 100KW SOLAR HT, 11KV, 630A 3 WAY RMU</p>
+<p>Complete Load Management System &Panel Automation Using RS 485 Protocol</p>
+<p>GI Perforated Cable Tray installation Works</p>
+<p>Consultant For HVAC Works</p>
+<p>Complete CCTV Surveillance and Monitoring</p>
+<p>Complete Works under IS and GCC Standard</p>
+</div>
+</article>
+
+<!-- Project 51 -->
+<article class="project-item">
+<h3>51. YARA HYPER</h3>
+<img src="images/yara-hyper-erode.jpeg"
+alt="Yara Hyper Erode" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project : YARA HYPER</p>
+<p>Location : Erode, Tamilnadu</p>
+<p>LOAD: 125KVA DG SET</p>
+<p>Complete Load Management System &Panel Automation Using RS 485 Protocol</p>
+<p>GI Perforated Cable Tray installation Works</p>
+<p>Complete CCTV Surveillance and Monitoring</p>
+<p>Complete Works under IS and GCC Standard</p>
+</div>
+</article>
+
+<!-- Project 53 -->
+<article class="project-item">
+<h3>53. VPM ARCADE</h3>
+<img src="images/vpm-arcade.jpeg"
+alt="VPM Arcade" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project: VPM ARCADE</p>
+<p>Location : Poongotukulam, Tirur</p>
+<p>LOAD: 200 KVA USS, 30KVA DG SET, 11KV 630A 2 WAY RMU</p>
+<p>Complete panel automation protocol communication</p>
+<p>Complete Works Done In IS And GCC Standareds</p>
+<p>Cable management system using GI Perforated Cable Tray</p>
+</div>
+</article>
+
+<!-- Project 55 -->
+<article class="project-item">
+<h3>55. PASTEL BRIDAL HERITAGE (AAK TOWER)</h3>
+<img src="images/pastel-bridal-heritage-aak-tower.jpeg"
+alt="Pastel Bridal Heritage AAK Tower" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project: PASTEL BRIDAL HERITAGE (AAK Tower)</p>
+<p>Location : Thazhepalam, Tirur</p>
+<p>LOAD: 315 kVA USS, 320KVA DG SET, 20KW SOLAR</p>
+<p>Complete Load Management System &Panel Automation Using RS 485 Protocol</p>
+<p>GI Perforated Cable Tray installation Works</p>
+<p>Consultant For HVAC Works</p>
+<p>Complete CCTV Surveillance and Monitoring</p>
+<p>Complete Works under IS and GCC Standard</p>
+</div>
+</article>
+
+<!-- Project 56 -->
+<article class="project-item">
+<h3>56. DELHI PUBLIC SCHOOL, KOCHI</h3>
+<img src="images/delhi-public-school-kochi.jpeg"
+alt="Delhi Public School Kochi" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project: DELHI PUBLIC SCHOOL, KOCHI</p>
+<p>Location : Aluva, Eranamkulam</p>
+<p>LOAD: 750 KVA USS, 500KVA DG SET, 250KVA DG SET, 11KV 630A 2 WAY RMU</p>
+<p>complete panel automation protocol communication</p>
+<p>complete works done in IS and GCC standards</p>
+<p>cable management system using GI perforated cable tray</p>
+</div>
+</article>
+
+<!-- Project 57 -->
+<article class="project-item">
+<h3>57. A H M GLASS HOUSE</h3>
+<img src="images/ahm-tuff-glass.jpeg"
+alt="A H M Glass House" class="project-image" loading="lazy">
+
+<div class="project-details">
+<p>Project: A H M GLASS HOUSE</p>
+<p>Location : Kanjippura, Valanchery</p>
+<p>LOAD: 750KVA USS</p>
+<p>complete panel automation protocol communication</p>
+<p>complete works done in IS and GCC standards</p>
+<p>cable management system using GI perforated cable tray</p>
+</div>
+</article>
+<!-- Project 15 -->
+<article class="project-item">
+<h3>15. RAHA TOWER</h3>
+<div class="project-details">
+<p>Project: RAHA TOWER</p>
+<p>Location : [As in original project details]</p>
+</div>
+</article>
+
+<!-- Project 18 -->
+<article class="project-item">
+<h3>18. ILA FOODS</h3>
+<div class="project-details">
+<p>Project: ILA FOODS</p>
+</div>
+</article>
+
+<!-- Project 24 -->
+<article class="project-item">
+<h3>24. DF. ORTHO CARE</h3>
+<div class="project-details">
+<p>Project: DF. ORTHO CARE</p>
+</div>
+</article>
+
+<!-- Project 25 -->
+<article class="project-item">
+<h3>25. MALABAR ENGLISH HIGHER SECONDARY SCHOOL</h3>
+<div class="project-details">
+<p>Project: MALABAR ENGLISH HIGHER SECONDARY SCHOOL</p>
+</div>
+</article>
+
+<!-- Project 26 -->
+<article class="project-item">
+<h3>26. PSM ARCADE</h3>
+<div class="project-details">
+<p>Project: PSM ARCADE</p>
+</div>
+</article>
+
+<!-- Project 27 -->
+<article class="project-item">
+<h3>27. PKH HOSPITAL</h3>
+<div class="project-details">
+<p>Project: PKH HOSPITAL</p>
+</div>
+</article>
+
+<!-- Project 29 -->
+<article class="project-item">
+<h3>29. AL RAIQA DATES & NUTS LLP</h3>
+<div class="project-details">
+<p>Project: AL RAIQA DATES & NUTS LLP</p>
+</div>
+</article>
+
+<!-- Project 33 -->
+<article class="project-item">
+<h3>33. HAJAR INDUSTRIES</h3>
+<div class="project-details">
+<p>Project: HAJAR INDUSTRIES</p>
+</div>
+</article>
+
+<!-- Project 36 -->
+<article class="project-item">
+<h3>36. NATIONAL RADIO ELECTRONICS – THALASSERY</h3>
+<div class="project-details">
+<p>Project: NATIONAL RADIO ELECTRONICS – THALASSERY</p>
+</div>
+</article>
+
+<!-- Project 44 -->
+<article class="project-item">
+<h3>44. M R C ENTERPRISES</h3>
+<div class="project-details">
+<p>Project : M R C ENTERPRISES</p>
+<p>Location : Vengad , Valanchery</p>
+<p>Load: 160kVA(LT), DG 62.5kVA</p>
+<p>Complete Load management system and panel automation using RS485 protocol and Complete Cable management system using GI Perforated Cable Tray Installation.</p>
+<p>Complete work done in IS and GCC standard.</p>
+</div>
+</article>
+
+<!-- Project 47 -->
+<article class="project-item">
+<h3>47. SAGA ENGINEERING</h3>
+<div class="project-details">
+<p>Project: SAGA ENGINEERING</p>
+<p>Location : Kumbidi - Palakkad</p>
+<p>LOAD: 100KVA (LT), DG: 125 KVA</p>
+<p>Complete panel automation protocol communication</p>
+<p>Complete Works Done In IS And GCC Standareds</p>
+<p>Cable management system using GI Perforated Cable Tray</p>
+</div>
+</article>
+
+<!-- Project 49 -->
+<article class="project-item">
+<h3>49. THAJUL ULAMA TOWER</h3>
+<div class="project-details">
+<p>Project: THAJUL ULAMA TOWER</p>
+<p>Location : Edarikkode, Kottakkal</p>
+<p>LOAD: 125 kVA & 35KVA DG SET</p>
+<p>Complete panel automation protocol communication</p>
+<p>Complete Works Done In IS And GCC Standareds</p>
+<p>Cable management system using GI Perforated Cable Tray</p>
+</div>
+</article>
+
+<!-- Project 50 -->
+<article class="project-item">
+<h3>50. SARADA ARCADE</h3>
+<div class="project-details">
+<p>Project: SARADA ARCADE</p>
+<p>Location : Edappal</p>
+<p>LOAD: 2 NUMBERS OF 180KVA DG SETS</p>
+<p>Complete panel automation protocol communication</p>
+<p>Complete Works Done In IS And GCC Standareds</p>
+<p>Cable management system using GI Perforated Cable Tray</p>
+</div>
+</article>
+
+<!-- Project 52 -->
+<article class="project-item">
+<h3>52. NEW LIGHT TOWER</h3>
+<div class="project-details">
+<p>Project: NEW LIGHT TOWER</p>
+<p>Location : Chembra Road, Tirur</p>
+<p>LOAD: 2 NUMBERS OF 200KVA USS & 125KVA DG SET 100KW SOLAR, 11KV 630A 3 WAY RMU</p>
+<p>Complete Load Management System &Panel Automation Using RS 485 Protocol</p>
+<p>Complete Works Done In IS And GCC Standareds</p>
+<p>Cable management system using GI Perforated Cable Tray</p>
+<p>Consultant For HVAC Works</p>
+</div>
+</article>
+
+<!-- Project 54 -->
+<article class="project-item">
+<h3>54. KALIYADAN TOWER</h3>
+<div class="project-details">
+<p>Project: KALIYADAN TOWER</p>
+<p>Location : Kumaranpadi, Tirur</p>
+<p>LOAD: 160KVA USS & 82.5KVA DG SET</p>
+<p>Complete panel automation protocol communication</p>
+<p>Complete Works Done In IS And GCC Standareds</p>
+<p>Cable management system using GI Perforated Cable Tray</p>
+</div>
+</article>
+
+<!-- Project 58 -->
+<article class="project-item">
+<h3>58. BAFAQUE ICE STORAGE, TANUR</h3>
+<div class="project-details">
+<p>Project: BAFAQUE ICE STORAGE, TANUR</p>
+<p>Load: 160kVA (LT)</p>
+<p>Complete LT Panel installation, testing & commissioning</p>
+<p>Motors installed:100 HP, 7.5 HP,5HP, 3HP & 1HP.(120HP)</p>
+<p>Complete plumbing, Sanitation system.</p>
+</div>
+</article>
+
+<!-- Project 59 -->
+<article class="project-item">
+<h3>59. VPM ICE FACTORY, TANUR</h3>
+<div class="project-details">
+<p>Project: VPM ICE FACTORY, TANUR</p>
+<p>Load:160kVA (LT)</p>
+<p>Complete LT Panel installation, testing & commissioning</p>
+<p>Motors installed : 75HP, 7.5HP,5HP & 1HP.(90HP)</p>
+<p>Complete plumbing, Sanitation system.</p>
+</div>
+</article>
+
+<!-- Project 60 -->
+<article class="project-item">
+<h3>60. CANON POLYMERS, VELLARAKKAD</h3>
+<div class="project-details">
+<p>Project: CANON POLYMERS, VELLARAKKAD</p>
+<p>Load :160kVA (LT),DG 62.5kVA</p>
+<p>Complete LT Panel installation, testing & commissioning</p>
+<p>Motors installed : 90HP & 30HP (120HP)</p>
+<p>Complete plumbing, Sanitation system.</p>
+</div>
+</article>
+
+<!-- Project 61 -->
+<article class="project-item">
+<h3>61. MS ENTERPRISES (TASTY FOOD PRODUCTS)</h3>
+<div class="project-details">
+<p>Project: MS ENTERPRISES (TASTY FOOD PRODUCTS)</p>
+<p>Load: 160kVA (LT),DG 62.5kVA</p>
+<p>Complete LT Panel installation, testing & commissioning</p>
+<p>Complete panel automation using RS485 protocol communication.</p>
+<p>Motors installed : 50HP,30HP x 2 nos, 20HP, 7.5HP & 1.1HP x 7 nos. (168HP)</p>
+<p>Complete plumbing, Sanitation system.</p>
+</div>
+</article>
+
+<!-- Project 62 -->
+<article class="project-item">
+<h3>62. SITHARA INDUSTRIAL TIRUR</h3>
+<div class="project-details">
+<p>Project: SITHARA INDUSTRIAL TIRUR</p>
+<p>Load: 100kVA (LT),DG 62.5kVA</p>
+<p>Complete LT Panel installation, testing & commissioning</p>
+<p>Complete plumbing, Sanitation system.</p>
+</div>
+</article>
+
+<!-- Project 63 -->
+<article class="project-item">
+<h3>63. AKHIL STEEL AND BRASS MARAVATTOM</h3>
+<div class="project-details">
+<p>Project: AKHIL STEEL AND BRASS MARAVATTOM</p>
+<p>Load: 160kVA(HT), DG125.kVA</p>
+<p>Complete LT Panel installation, testing & commissioning</p>
+<p>Complete plumbing, Sanitation system.</p>
+</div>
+</article>
+
+<!-- Project 64 -->
+<article class="project-item">
+<h3>64. BRASS WARE KOTTAKKAL AMAPPARA</h3>
+<div class="project-details">
+<p>Project: BRASS WARE KOTTAKKAL AMAPPARA</p>
+<p>Load: 100kVA(LT), DG 62.5kVA</p>
+<p>Complete LT Panel installation, testing & commissioning</p>
+<p>Complete plumbing, Sanitation system.</p>
+</div>
+</article>
+
+<!-- Project 65 -->
+<article class="project-item">
+<h3>65. GOLPEAR PVT LTD. VALANCHERY VENGAD</h3>
+<div class="project-details">
+<p>Project: GOLPEAR PVT LTD. VALANCHERY VENGAD</p>
+<p>Load: 160kVA(HT), DG 125kVA</p>
+<p>Complete LT Panel installation, testing & commissioning</p>
+<p>Complete plumbing, Sanitation system.</p>
+</div>
+</article>
+
+</div>
+</section>
+
+<!-- PROJECT DETAILS POPUP -->
+<dialog id="project-modal" class="project-modal">
+<div class="project-modal-header">
+<button type="button" id="close-project-modal" class="project-modal-close">
+&times;
+</button>
+</div>
+<div id="project-modal-content"></div>
+<button type="button" id="modal-close-button" class="primary-button">
+CLOSE
+</button>
+</dialog>
+
+<!-- FOOTER -->
+<footer class="footer">
+<p>4SAFE ASSOCIATES</p>
+<small>ENGINEERS & CONTRACTORS</small>
+<p class="copyright">
+© 2026 4Safe Associates. All rights reserved.
+</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+const projectModal = document.getElementById("project-modal");
+const modalContent = document.getElementById("project-modal-content");
+const projectCards = document.querySelectorAll(".project-item");
+
+projectCards.forEach(function (project) {
+    project.addEventListener("click", function () {
+        modalContent.innerHTML = project.innerHTML;
+        projectModal.showModal();
+    });
+});
+
+document.getElementById("close-project-modal")
+.addEventListener("click", function () {
+    projectModal.close();
+});
+
+document.getElementById("modal-close-button")
+.addEventListener("click", function () {
+    projectModal.close();
+});
+
+projectModal.addEventListener("click", function (event) {
+    if (event.target === projectModal) {
+        projectModal.close();
+    }
+});
+
+projectModal.addEventListener("close", function () {
+    modalContent.innerHTML = "";
+});
+</script>
+
+<script src="script.js"></script>
 </body>
 </html>
